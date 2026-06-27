@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aether Hospitals — Excellence in Healthcare | Multi-Speciality Hospital</title>
+  <meta name="description" content="Aether Hospitals — Gujarat's premier NABH-accredited multi-speciality hospital with 20+ years of compassionate, advanced medical care." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Lora:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" />
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Three.js r128 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <style>
+    /* ============================================================
+       DESIGN SYSTEM — Sterling / Zydus Indian Hospital Aesthetic
+       ============================================================ */
+    :root {
+      --navy:      #1B3A6B;
+      --navy-dark: #0E2244;
+      --blue:      #2563EB;
+      --blue-lt:   #EFF6FF;
+      --green:     #22C55E;
+      --green-dk:  #16A34A;
+      --green-lt:  #F0FDF4;
+      --purple:    #7C3AED;
+      --purple-lt: #F5F3FF;
+      --orange:    #F97316;
+      --red:       #EF4444;
+      --white:     #FFFFFF;
+      --gray-50:   #F9FAFB;
+      --gray-100:  #F3F4F6;
+      --gray-200:  #E5E7EB;
+      --gray-400:  #9CA3AF;
+      --gray-600:  #4B5563;
+      --gray-800:  #1F2937;
+      --font:      'Inter', sans-serif;
+      --serif:     'Lora', serif;
+      --r4:        4px;
+      --r8:        8px;
+      --r12:       12px;
+      --r16:       16px;
+      --r99:       999px;
+      --sh-xs:     0 1px 3px rgba(0,0,0,.06);
+      --sh-sm:     0 4px 16px rgba(0,0,0,.06);
+      --sh-md:     0 8px 32px rgba(0,0,0,.08);
+      --sh-lg:     0 20px 48px rgba(0,0,0,.10);
+      --mw:        1280px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); color: var(--gray-800); background: var(--white); overflow-x: hidden; line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+    h1,h2,h3,h4,h5 { line-height: 1.2; font-weight: 700; }
+
+    /* UTILITIES */
+    .container { max-width: var(--mw); margin: 0 auto; padding: 0 24px; }
+    .section    { padding: 80px 0; }
+    .bg-gray    { background: var(--gray-50); }
+    .bg-navy    { background: var(--navy); }
+    .text-blue  { color: var(--blue); }
+    .text-navy  { color: var(--navy); }
+    .text-muted { color: var(--gray-600); }
+    .reveal     { opacity: 0; transform: translateY(24px); }
+    .stagger-1  { transition-delay: 0.1s; }
+    .stagger-2  { transition-delay: 0.2s; }
+
+    /* TAGS */
+    .tag {
+      display: inline-block; font-size: 0.75rem; font-weight: 600; letter-spacing: .06em;
+      text-transform: uppercase; padding: 4px 12px; border-radius: var(--r99);
+      background: var(--blue-lt); color: var(--blue); margin-bottom: 12px;
+    }
+    .tag.green { background: var(--green-lt); color: var(--green-dk); }
+    .tag.purple { background: var(--purple-lt); color: var(--purple); }
+
+    /* ============================================================
+       TOP ALERT BAR
+       ============================================================ */
+    .alert-bar {
+      background: var(--navy-dark); color: rgba(255,255,255,.85);
+      font-size: 0.82rem; padding: 8px 24px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .alert-bar a { color: var(--green); font-weight: 600; }
+    .alert-bar-links { display: flex; gap: 20px; }
+    .alert-bar-links a { color: rgba(255,255,255,.75); transition: color .2s; }
+    .alert-bar-links a:hover { color: white; }
+
+    /* ============================================================
+       NAVBAR
+       ============================================================ */
+    #navbar {
+      background: white; border-bottom: 1px solid var(--gray-200);
+      position: sticky; top: 0; z-index: 200;
+      padding: 0 24px;
+      display: flex; align-items: stretch; justify-content: space-between;
+      box-shadow: var(--sh-xs);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 12px; padding: 16px 0;
+      text-decoration: none;
+    }
+    .logo-icon {
+      width: 44px; height: 44px; background: var(--navy); border-radius: var(--r8);
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 1.25rem;
+    }
+    .logo-text { line-height: 1.1; }
+    .logo-text strong { display: block; font-size: 1.2rem; color: var(--navy); font-weight: 800; }
+    .logo-text small { font-size: 0.7rem; color: var(--gray-400); font-weight: 500; letter-spacing: .03em; text-transform: uppercase; }
+
+    .nav-center { display: flex; align-items: center; }
+    .nav-links { display: flex; list-style: none; height: 100%; }
+    .nav-links li { position: relative; }
+    .nav-links > li > a {
+      display: flex; align-items: center; gap: 5px; height: 100%;
+      padding: 0 18px; font-size: 0.9rem; font-weight: 500; color: var(--gray-600);
+      border-bottom: 3px solid transparent; transition: color .2s, border-color .2s;
+    }
+    .nav-links > li > a:hover { color: var(--navy); border-bottom-color: var(--navy); }
+    .nav-links > li > a .fa-chevron-down { font-size: .65rem; opacity: .6; }
+
+    .nav-right { display: flex; align-items: center; gap: 12px; padding: 12px 0; }
+    .nav-btn-book {
+      background: var(--green); color: white;
+      padding: 10px 20px; border-radius: var(--r8); font-size: 0.85rem; font-weight: 600;
+      display: flex; align-items: center; gap: 8px;
+      transition: background .2s, transform .15s;
+    }
+    .nav-btn-book:hover { background: var(--green-dk); transform: translateY(-1px); }
+    .nav-phone {
+      display: flex; flex-direction: column; align-items: flex-end;
+      font-size: 0.7rem; color: var(--gray-400); line-height: 1.2;
+    }
+    .nav-phone strong { color: var(--navy); font-size: 0.95rem; }
+
+    /* EMERGENCY SIDEBAR */
+    .emergency-tab {
+      position: fixed; left: 0; top: 50%; transform: translateY(-50%);
+      background: var(--red); color: white;
+      writing-mode: vertical-rl; text-orientation: mixed;
+      padding: 20px 10px; font-size: 0.8rem; font-weight: 700; letter-spacing: .1em;
+      z-index: 300; cursor: pointer; border-radius: 0 var(--r8) var(--r8) 0;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      box-shadow: var(--sh-sm);
+    }
+    .emergency-tab i { writing-mode: horizontal-tb; font-size: 1.1rem; }
+
+    /* ============================================================
+       HERO
+       ============================================================ */
+    #hero {
+      background: linear-gradient(135deg, var(--blue-lt) 0%, #DBEAFE 40%, var(--white) 100%);
+      padding: 80px 0 60px;
+      position: relative; overflow: hidden;
+    }
+    #hero::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 60px;
+      background: white;
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 55% 45%; gap: 40px; align-items: center; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: white; border: 1px solid var(--gray-200);
+      border-radius: var(--r99); padding: 6px 14px; font-size: 0.8rem; font-weight: 500;
+      color: var(--gray-600); margin-bottom: 20px; box-shadow: var(--sh-xs);
+    }
+    .hero-badge .dot { width: 8px; height: 8px; background: var(--green); border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .4; } }
+    .hero-content h1 {
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      color: var(--navy-dark); margin-bottom: 20px; letter-spacing: -.5px;
+    }
+    .hero-content h1 em { color: var(--blue); font-style: normal; }
+    .hero-content p { font-size: 1.05rem; color: var(--gray-600); margin-bottom: 32px; max-width: 520px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-hero-primary {
+      background: var(--navy); color: white; padding: 14px 28px;
+      border-radius: var(--r8); font-weight: 600; font-size: 0.95rem;
+      display: flex; align-items: center; gap: 8px; transition: background .2s, transform .15s;
+    }
+    .btn-hero-primary:hover { background: var(--navy-dark); transform: translateY(-2px); }
+    .btn-hero-outline {
+      background: white; color: var(--navy); border: 1.5px solid var(--navy);
+      padding: 14px 28px; border-radius: var(--r8); font-weight: 600; font-size: 0.95rem;
+      display: flex; align-items: center; gap: 8px; transition: all .2s;
+    }
+    .btn-hero-outline:hover { background: var(--navy); color: white; }
+
+    /* Hero image / card */
+    .hero-visual { position: relative; }
+    .hero-card {
+      background: white; border-radius: var(--r16); overflow: hidden;
+      box-shadow: var(--sh-lg); border: 1px solid var(--gray-200);
+    }
+    .hero-card-image {
+      height: 340px; background: linear-gradient(160deg, #C7D9F5 0%, #93C5FD 100%);
+      display: flex; align-items: center; justify-content: center; position: relative;
+    }
+    .hero-card-image i { font-size: 120px; color: rgba(255,255,255,.7); }
+    /* Accreditation badge on image */
+    .hero-badge-overlay {
+      position: absolute; top: 16px; right: 16px;
+      background: white; border-radius: var(--r8); padding: 8px 12px;
+      font-size: 0.75rem; font-weight: 700; color: var(--navy);
+      box-shadow: var(--sh-sm); text-align: center; line-height: 1.2;
+    }
+    .hero-badge-overlay span { display: block; color: var(--green-dk); }
+    .hero-card-body { padding: 20px 24px; display: flex; gap: 20px; }
+    .hero-stat { text-align: center; flex: 1; }
+    .hero-stat-val { font-size: 1.6rem; font-weight: 800; color: var(--navy); line-height: 1; }
+    .hero-stat-lbl { font-size: 0.75rem; color: var(--gray-600); margin-top: 4px; }
+    .hero-stat + .hero-stat { border-left: 1px solid var(--gray-200); }
+
+    /* Appointment quick-form below hero */
+    .appt-strip {
+      background: var(--navy); padding: 28px 0;
+    }
+    .appt-form {
+      display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap;
+    }
+    .appt-field { flex: 1; min-width: 160px; }
+    .appt-field label { display: block; font-size: 0.75rem; font-weight: 600; color: rgba(255,255,255,.7); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .05em; }
+    .appt-field select,
+    .appt-field input {
+      width: 100%; padding: 11px 14px; border-radius: var(--r8);
+      border: 1.5px solid rgba(255,255,255,.2); background: rgba(255,255,255,.1);
+      color: white; font-family: var(--font); font-size: 0.9rem;
+    }
+    .appt-field select option { color: var(--gray-800); background: white; }
+    .appt-field select::placeholder,
+    .appt-field input::placeholder { color: rgba(255,255,255,.5); }
+    .appt-field select:focus,
+    .appt-field input:focus { outline: none; border-color: var(--green); }
+    .btn-appt {
+      background: var(--green); color: white;
+      padding: 12px 28px; border-radius: var(--r8);
+      font-weight: 700; font-size: 0.95rem; border: none; cursor: pointer;
+      transition: background .2s; white-space: nowrap; height: 44px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .btn-appt:hover { background: var(--green-dk); }
+
+    /* ============================================================
+       STATS ROW
+       ============================================================ */
+    .stats-row {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .stat-cell {
+      padding: 36px 24px; text-align: center;
+      border-right: 1px solid var(--gray-200);
+      transition: background .2s;
+    }
+    .stat-cell:last-child { border-right: none; }
+    .stat-cell:hover { background: var(--blue-lt); }
+    .stat-number { font-size: 2.5rem; font-weight: 800; color: var(--navy); line-height: 1; }
+    .stat-number sup { font-size: 1.2rem; vertical-align: super; }
+    .stat-label { font-size: 0.85rem; color: var(--gray-600); margin-top: 8px; }
+
+    /* ============================================================
+       WHY CHOOSE US
+       ============================================================ */
+    .why-split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .why-text h2 { font-size: 2.4rem; color: var(--navy-dark); margin-bottom: 16px; }
+    .why-text h2 span { color: var(--blue); }
+    .why-text p { color: var(--gray-600); font-size: 1rem; line-height: 1.7; margin-bottom: 28px; }
+    .why-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .why-card {
+      background: white; border: 1px solid var(--gray-200); border-radius: var(--r12);
+      padding: 24px 20px; transition: box-shadow .25s, transform .25s;
+    }
+    .why-card:hover { box-shadow: var(--sh-md); transform: translateY(-4px); }
+    .why-card-icon {
+      width: 48px; height: 48px; border-radius: var(--r8);
+      background: var(--blue-lt); color: var(--blue);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.25rem; margin-bottom: 16px;
+    }
+    .why-card-icon.green { background: var(--green-lt); color: var(--green-dk); }
+    .why-card-icon.purple { background: var(--purple-lt); color: var(--purple); }
+    .why-card-icon.orange { background: #FFF7ED; color: var(--orange); }
+    .why-card h4 { font-size: 1rem; color: var(--navy); margin-bottom: 8px; }
+    .why-card p { font-size: 0.88rem; color: var(--gray-600); line-height: 1.5; }
+
+    /* ============================================================
+       SPECIALTIES
+       ============================================================ */
+    .section-header { text-align: center; margin-bottom: 48px; }
+    .section-header h2 { font-size: 2.2rem; color: var(--navy-dark); }
+    .section-header h2 span { color: var(--blue); }
+    .section-header p { color: var(--gray-600); margin-top: 8px; font-size: 1rem; }
+
+    .specialty-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .specialty-card {
+      background: white; border: 1px solid var(--gray-200); border-radius: var(--r12);
+      padding: 28px 20px; text-align: center; cursor: pointer;
+      transition: all .25s;
+    }
+    .specialty-card:hover {
+      background: var(--navy); color: white; transform: translateY(-4px);
+      box-shadow: var(--sh-md); border-color: var(--navy);
+    }
+    .specialty-card:hover .sp-icon { background: rgba(255,255,255,.15); color: white; }
+    .specialty-card:hover .sp-name { color: white; }
+    .specialty-card:hover .sp-sub  { color: rgba(255,255,255,.7); }
+    .sp-icon {
+      width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 16px;
+      background: var(--blue-lt); color: var(--blue);
+      display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
+      transition: all .25s;
+    }
+    .sp-name { font-weight: 700; color: var(--navy); font-size: 0.95rem; margin-bottom: 4px; }
+    .sp-sub  { font-size: 0.78rem; color: var(--gray-400); }
+
+    /* ============================================================
+       DOCTORS
+       ============================================================ */
+    .doctors-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .doctor-card {
+      background: white; border: 1px solid var(--gray-200); border-radius: var(--r12);
+      overflow: hidden; transition: box-shadow .25s, transform .25s;
+    }
+    .doctor-card:hover { box-shadow: var(--sh-md); transform: translateY(-4px); }
+    .doctor-img {
+      height: 220px; background: linear-gradient(135deg, #DBEAFE, #BFDBFE);
+      display: flex; align-items: flex-end; justify-content: center; overflow: hidden;
+    }
+    .doctor-img i { font-size: 110px; color: rgba(37, 99, 235, .25); margin-bottom: -10px; }
+    .doctor-body { padding: 20px; }
+    .doctor-body h3 { font-size: 1rem; color: var(--navy); margin-bottom: 4px; }
+    .doctor-specialty { font-size: 0.8rem; color: var(--blue); font-weight: 600; margin-bottom: 8px; }
+    .doctor-exp { font-size: 0.8rem; color: var(--gray-600); }
+    .doctor-exp i { color: var(--green); margin-right: 4px; }
+    .btn-doctor {
+      display: block; width: 100%; margin-top: 16px;
+      text-align: center; padding: 10px; border-radius: var(--r8);
+      border: 1.5px solid var(--navy); color: var(--navy); font-weight: 600; font-size: 0.85rem;
+      transition: all .2s;
+    }
+    .btn-doctor:hover { background: var(--navy); color: white; }
+
+    /* ============================================================
+       HEALTH CHECKS
+       ============================================================ */
+    .health-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .health-card {
+      border-radius: var(--r12); overflow: hidden; border: 1px solid var(--gray-200);
+      transition: box-shadow .25s, transform .25s;
+    }
+    .health-card:hover { box-shadow: var(--sh-md); transform: translateY(-4px); }
+    .health-card-header {
+      padding: 24px 24px 20px;
+      background: linear-gradient(135deg, var(--navy), #2563EB);
+      color: white;
+    }
+    .health-card-header.green  { background: linear-gradient(135deg, #065F46, #059669); }
+    .health-card-header.purple { background: linear-gradient(135deg, #4C1D95, #7C3AED); }
+    .health-card-header h3 { font-size: 1.1rem; margin-bottom: 4px; }
+    .health-card-header p { font-size: 0.8rem; opacity: .85; }
+    .health-price { font-size: 1.6rem; font-weight: 800; margin-top: 12px; }
+    .health-price sup { font-size: 0.9rem; vertical-align: super; }
+    .health-card-body { padding: 20px 24px; background: white; }
+    .health-card-body ul { list-style: none; }
+    .health-card-body li { font-size: 0.88rem; color: var(--gray-600); padding: 6px 0; border-bottom: 1px solid var(--gray-100); display: flex; align-items: center; gap: 8px; }
+    .health-card-body li i { color: var(--green); }
+    .btn-pkg {
+      display: block; margin-top: 20px; text-align: center; padding: 11px;
+      border-radius: var(--r8); background: var(--navy); color: white;
+      font-weight: 600; font-size: 0.9rem; transition: background .2s;
+    }
+    .btn-pkg:hover { background: var(--navy-dark); }
+
+    /* ============================================================
+       AWARDS TIMELINE (ZYDUS INSPIRED)
+       ============================================================ */
+    .awards-section { background: var(--purple-lt); }
+    .awards-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; }
+    .awards-header h2 { font-size: 2.2rem; color: var(--navy-dark); }
+    .awards-header h2 span { color: var(--purple); }
+    .awards-header p { color: var(--gray-600); max-width: 300px; text-align: right; }
+
+    .timeline-track {
+      position: relative;
+      display: flex; justify-content: space-between; align-items: center; padding: 20px 0 40px;
+    }
+    .timeline-track::before {
+      content: ''; position: absolute; top: 50%; left: 40px; right: 40px;
+      height: 2px; background: linear-gradient(90deg, var(--purple-lt), var(--purple), var(--purple-lt));
+      transform: translateY(-50%); z-index: 0;
+    }
+    .tl-item { position: relative; z-index: 1; text-align: center; flex: 1; }
+    .tl-ring {
+      width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 12px;
+      background: white; border: 2.5px solid var(--purple);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; color: var(--purple);
+      box-shadow: 0 0 0 6px rgba(124,58,237,.08);
+      transition: all .25s;
+    }
+    .tl-item:hover .tl-ring {
+      background: var(--purple); color: white;
+      box-shadow: 0 0 0 6px rgba(124,58,237,.15);
+    }
+    .tl-year { font-size: 1.1rem; font-weight: 800; color: var(--purple); margin-bottom: 4px; }
+    .tl-label { font-size: 0.78rem; color: var(--gray-600); max-width: 100px; margin: 0 auto; line-height: 1.3; }
+
+    /* ============================================================
+       TESTIMONIALS
+       ============================================================ */
+    .testimonial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .t-card {
+      background: white; border: 1px solid var(--gray-200); border-radius: var(--r12);
+      padding: 28px; transition: box-shadow .25s;
+    }
+    .t-card:hover { box-shadow: var(--sh-md); }
+    .t-stars { color: #F59E0B; font-size: 0.85rem; margin-bottom: 16px; }
+    .t-text { font-size: 0.9rem; color: var(--gray-600); line-height: 1.65; margin-bottom: 20px; font-style: italic; }
+    .t-author { display: flex; align-items: center; gap: 12px; }
+    .t-avatar {
+      width: 44px; height: 44px; border-radius: 50%; background: var(--blue-lt);
+      display: flex; align-items: center; justify-content: center; color: var(--blue); font-size: 1.1rem;
+    }
+    .t-name { font-weight: 600; color: var(--navy); font-size: 0.9rem; }
+    .t-dept { font-size: 0.78rem; color: var(--gray-400); }
+
+    /* ============================================================
+       APPOINTMENT FORM
+       ============================================================ */
+    .appt-section { background: var(--gray-50); }
+    .appt-split { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+    .appt-info h2 { font-size: 2.2rem; color: var(--navy-dark); margin-bottom: 16px; }
+    .appt-info p { color: var(--gray-600); margin-bottom: 32px; }
+    .contact-card {
+      background: white; border-radius: var(--r12); padding: 24px;
+      border: 1px solid var(--gray-200); margin-bottom: 16px; display: flex; align-items: center; gap: 16px;
+    }
+    .contact-icon-wrap {
+      width: 48px; height: 48px; flex-shrink: 0;
+      background: var(--blue-lt); color: var(--blue); border-radius: var(--r8);
+      display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+    }
+    .contact-icon-wrap.green { background: var(--green-lt); color: var(--green-dk); }
+    .contact-lbl { font-size: 0.75rem; color: var(--gray-400); font-weight: 500; text-transform: uppercase; letter-spacing: .05em; }
+    .contact-val { font-weight: 700; color: var(--navy); font-size: 1rem; }
+
+    .form-card { background: white; border-radius: var(--r16); padding: 40px; box-shadow: var(--sh-md); border: 1px solid var(--gray-200); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group:last-child { margin-bottom: 0; }
+    .form-label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--gray-600); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .05em; }
+    .form-control {
+      width: 100%; padding: 12px 16px; border: 1.5px solid var(--gray-200);
+      border-radius: var(--r8); font-family: var(--font); font-size: 0.9rem;
+      color: var(--gray-800); background: var(--gray-50);
+      transition: border-color .2s, background .2s;
+    }
+    .form-control:focus { outline: none; border-color: var(--blue); background: white; }
+    .btn-submit {
+      width: 100%; padding: 14px; background: var(--navy); color: white;
+      border: none; border-radius: var(--r8); font-family: var(--font);
+      font-size: 1rem; font-weight: 700; cursor: pointer; transition: background .2s;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-submit:hover { background: var(--navy-dark); }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    footer { background: var(--navy-dark); color: rgba(255,255,255,.8); padding: 64px 0 24px; }
+    .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+    .footer-brand .logo-text strong { color: white; }
+    .footer-brand .logo-text small { color: rgba(255,255,255,.4); }
+    .footer-brand p { margin-top: 16px; font-size: 0.85rem; line-height: 1.7; }
+    .footer-col h5 { color: white; font-size: 0.9rem; margin-bottom: 20px; letter-spacing: .04em; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 10px; font-size: 0.85rem; }
+    .footer-col a { opacity: .75; transition: opacity .2s; }
+    .footer-col a:hover { opacity: 1; color: var(--green); }
+    .footer-col .fi { display: flex; align-items: center; gap: 10px; }
+    .footer-col .fi i { color: var(--green); width: 16px; }
+    .footer-bottom {
+      padding-top: 24px; border-top: 1px solid rgba(255,255,255,.08);
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.8rem; opacity: .5;
+    }
+    .accred-badges { display: flex; gap: 12px; align-items: center; }
+    .accred-badge {
+      background: rgba(255,255,255,.08); border-radius: var(--r4);
+      padding: 4px 10px; font-size: 0.7rem; font-weight: 700; color: rgba(255,255,255,.7); letter-spacing: .05em;
+    }
+
+    /* FLOATING WHATSAPP */
+    .wa-float {
+      position: fixed; bottom: 28px; right: 28px; z-index: 9999;
+      background: #25D366; color: white; width: 58px; height: 58px;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; box-shadow: 0 4px 20px rgba(37,211,102,.45);
+      transition: transform .2s;
+    }
+    .wa-float:hover { transform: scale(1.12); }
+    .wa-float .wa-tip {
+      position: absolute; right: 70px; top: 50%; transform: translateY(-50%);
+      background: white; color: var(--gray-800); padding: 8px 12px; border-radius: var(--r8);
+      font-size: 0.78rem; font-weight: 600; white-space: nowrap;
+      box-shadow: var(--sh-sm); opacity: 0; pointer-events: none; transition: opacity .2s;
+      border: 1px solid var(--gray-200);
+    }
+    .wa-float:hover .wa-tip { opacity: 1; }
+
+    /* SCROLL TO TOP */
+    #scrolltop {
+      position: fixed; bottom: 96px; right: 28px; z-index: 9999;
+      background: var(--navy); color: white; width: 40px; height: 40px;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; box-shadow: var(--sh-sm); cursor: pointer;
+      opacity: 0; pointer-events: none; transition: opacity .2s;
+    }
+    #scrolltop.show { opacity: 1; pointer-events: auto; }
+
+    /* ============================================================
+       3D / CANVAS ELEMENTS
+       ============================================================ */
+    #hero-canvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 0; opacity: .35;
+    }
+    #hero { position: relative; overflow: hidden; }
+    .container.hero-grid { position: relative; z-index: 1; }
+
+    #dna-canvas {
+      width: 100%; height: 100%; display: block;
+      border-radius: var(--r12) var(--r12) 0 0;
+    }
+    .hero-card-image {
+      background: transparent !important;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero-badge-overlay {
+      position: absolute; top: 16px; right: 16px; z-index: 10;
+    }
+
+    /* Floating 3D crosses section overlay */
+    #cross-canvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 0; opacity: .25;
+    }
+    .stats-row { position: relative; overflow: hidden; }
+    .stats-row .stat-cell { position: relative; z-index: 1; }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 1024px) {
+      .specialty-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+    @media (max-width: 768px) {
+      .hero-grid, .why-split, .appt-split { grid-template-columns: 1fr; }
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .specialty-grid { grid-template-columns: repeat(2, 1fr); }
+      .doctors-grid, .health-grid, .testimonial-grid { grid-template-columns: 1fr; }
+      .alert-bar, .nav-center, .nav-phone { display: none; }
+      .timeline-track { flex-direction: column; gap: 24px; }
+      .timeline-track::before { display: none; }
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+      .appt-form { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== EMERGENCY SIDEBAR ===== -->
+  <div class="emergency-tab" title="Emergency: 98 98 98 00 00">
+    <i class="fa-solid fa-truck-medical"></i>
+    EMERGENCY
+  </div>
+
+  <!-- ===== ALERT BAR ===== -->
+  <div class="alert-bar">
+    <div>🏥 Gujarat's First NABH-Accredited Private Hospital &nbsp;|&nbsp; 6 Hospitals Across the State</div>
+    <div class="alert-bar-links">
+      <a href="#">About Us</a>
+      <a href="#">CSR</a>
+      <a href="#">Success Stories</a>
+      <a href="#">International Patients</a>
+      <a href="#">Blogs</a>
+    </div>
+  </div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">
+      <div class="logo-icon"><i class="fa-solid fa-hospital"></i></div>
+      <div class="logo-text">
+        <strong>Aether</strong>
+        <small>Hospitals</small>
+      </div>
+    </a>
+    <div class="nav-center">
+      <ul class="nav-links">
+        <li><a href="#hospitals">Our Hospitals <i class="fa-solid fa-chevron-down"></i></a></li>
+        <li><a href="#doctors">Doctors</a></li>
+        <li><a href="#specialities">Specialities <i class="fa-solid fa-chevron-down"></i></a></li>
+        <li><a href="#healthchecks">Health Checks</a></li>
+        <li><a href="#lifesaver">LifeSavER</a></li>
+      </ul>
+    </div>
+    <div class="nav-right">
+      <div class="nav-phone">
+        <span>Call to Book</span>
+        <strong>98 98 98 78 78</strong>
+      </div>
+      <a href="#appointment" class="nav-btn-book">
+        <i class="fa-solid fa-calendar-check"></i> Book Appointment
+      </a>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section id="hero">
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge reveal"><div class="dot"></div> NABH Accredited · 20+ Years of Excellence</div>
+        <h1 class="reveal">Advanced Medicine.<br><em>Compassionate</em> Healing.</h1>
+        <p class="reveal">Choose Aether Hospitals — Gujarat's most trusted multi-speciality hospital with state-of-the-art infrastructure, robotic surgeries, and 50+ top specialists. Touching lakhs of lives annually.</p>
+        <div class="hero-actions reveal">
+          <a href="#appointment" class="btn-hero-primary"><i class="fa-solid fa-calendar-check"></i> Book Appointment</a>
+          <a href="#doctors" class="btn-hero-outline"><i class="fa-solid fa-user-doctor"></i> Find a Doctor</a>
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="hero-card">
+          <div class="hero-card-image" style="height:340px;">
+            <canvas id="dna-canvas" aria-hidden="true"></canvas>
+            <div class="hero-badge-overlay">NABH<span>Accredited</span></div>
+          </div>
+          <div class="hero-card-body">
+            <div class="hero-stat"><div class="hero-stat-val">50<sup>+</sup></div><div class="hero-stat-lbl">Specialist Doctors</div></div>
+            <div class="hero-stat"><div class="hero-stat-val">15<sup>+</sup></div><div class="hero-stat-lbl">Departments</div></div>
+            <div class="hero-stat"><div class="hero-stat-val">10k<sup>+</sup></div><div class="hero-stat-lbl">Annual Surgeries</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STATS 3D BG ===== -->
+  <script>/* injected later */</script>
+
+  <!-- ===== QUICK APPOINTMENT STRIP ===== -->
+  <div class="appt-strip">
+    <div class="container">
+      <form class="appt-form" onsubmit="event.preventDefault(); alert('Appointment request received! Our team will call you within 30 minutes.');">
+        <div class="appt-field">
+          <label>Patient Name</label>
+          <input type="text" placeholder="Your Full Name" id="quick-name" />
+        </div>
+        <div class="appt-field">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="Mobile Number" id="quick-phone" />
+        </div>
+        <div class="appt-field">
+          <label>Select Speciality</label>
+          <select id="quick-dept">
+            <option value="" disabled selected>Choose Speciality</option>
+            <option>Cardiology</option>
+            <option>Neurology</option>
+            <option>Orthopedics</option>
+            <option>Pediatrics</option>
+            <option>General Medicine</option>
+          </select>
+        </div>
+        <div class="appt-field">
+          <label>Preferred Date</label>
+          <input type="date" id="quick-date" />
+        </div>
+        <button type="submit" class="btn-appt"><i class="fa-solid fa-circle-check"></i> Book Now</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== STATS ROW ===== -->
+  <div class="stats-row">
+    <div class="stat-cell reveal">
+      <div class="stat-number">6</div>
+      <div class="stat-label">Hospitals Across Gujarat</div>
+    </div>
+    <div class="stat-cell reveal">
+      <div class="stat-number">50<sup>+</sup></div>
+      <div class="stat-label">Expert Specialists</div>
+    </div>
+    <div class="stat-cell reveal">
+      <div class="stat-number">24/7</div>
+      <div class="stat-label">Emergency Care</div>
+    </div>
+    <div class="stat-cell reveal">
+      <div class="stat-number">98<sup>%</sup></div>
+      <div class="stat-label">Patient Satisfaction</div>
+    </div>
+  </div>
+
+  <!-- ===== WHY CHOOSE US ===== -->
+  <section class="section" id="why">
+    <div class="container why-split">
+      <div class="why-text reveal">
+        <div class="tag">Why Aether?</div>
+        <h2>Why Choose <span>Aether</span> Hospitals?</h2>
+        <p>Choose Aether Hospitals, Gujarat's first NABH-accredited private hospital with over 20 years of excellence in patient care. Our 6 hospitals across the state offer comprehensive, tailored healthcare, touching lakhs of lives annually. Conveniently located and managed by compassionate professionals.</p>
+        <a href="#appointment" class="btn-hero-primary" style="display: inline-flex; width: fit-content;">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="why-cards reveal">
+        <div class="why-card">
+          <div class="why-card-icon"><i class="fa-solid fa-user-nurse"></i></div>
+          <h4>Clinical Excellence</h4>
+          <p>Evidence-based care through innovation, advanced technology, and qualified professionals.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-card-icon green"><i class="fa-solid fa-hand-holding-medical"></i></div>
+          <h4>Excellent Patient Care</h4>
+          <p>Compassionate, personalized, holistic approach leading to superior patient care.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-card-icon orange"><i class="fa-solid fa-robot"></i></div>
+          <h4>Robotics Surgeries</h4>
+          <p>Pioneering minimally invasive robotic surgeries for faster recovery and precision.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-card-icon purple"><i class="fa-solid fa-shield-halved"></i></div>
+          <h4>Honest &amp; Ethical</h4>
+          <p>Upholding honesty and integrity in all medical processes and patient interactions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SPECIALITIES ===== -->
+  <section class="section bg-gray" id="specialities">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="tag green">Centres of Excellence</div>
+        <h2>Medical <span>Specialities</span></h2>
+        <p>Comprehensive care across 15+ medical departments by expert specialists</p>
+      </div>
+      <div class="specialty-grid">
+        <div class="specialty-card reveal"><div class="sp-icon"><i class="fa-solid fa-heart-pulse"></i></div><div class="sp-name">Cardiology</div><div class="sp-sub">Cardiac Sciences</div></div>
+        <div class="specialty-card reveal"><div class="sp-icon"><i class="fa-solid fa-brain"></i></div><div class="sp-name">Neurology</div><div class="sp-sub">Neuro Sciences</div></div>
+        <div class="specialty-card reveal"><div class="sp-icon"><i class="fa-solid fa-bone"></i></div><div class="sp-name">Orthopedics</div><div class="sp-sub">Joint Replacement</div></div>
+        <div class="specialty-card reveal"><div class="sp-icon"><i class="fa-solid fa-baby"></i></div><div class="sp-name">Pediatrics</div><div class="sp-sub">Child Health</div></div>
+        <div class="specialty-card reveal"><div class="sp-icon"><i class="fa-solid fa-lungs"></i></div><div class="sp-name">Pulmonology</div><div class="sp-sub">Lung &amp; Chest</div></div>
+        <div class="specialty-card reveal"><div class="sp-icon"><i class="fa-solid fa-eye"></i></div><div class="sp-name">Ophthalmology</div><div class="sp-sub">Eye Care</div></div>
+        <div class="specialty-card reveal"><div class="sp-icon"><i class="fa-solid fa-tooth"></i></div><div class="sp-name">Dental Sciences</div><div class="sp-sub">Oral Health</div></div>
+        <div class="specialty-card reveal"><div class="sp-icon"><i class="fa-solid fa-flask"></i></div><div class="sp-name">Diagnostics</div><div class="sp-sub">Lab &amp; Imaging</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DOCTORS ===== -->
+  <section class="section" id="doctors">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="tag">Our Experts</div>
+        <h2>Meet Our <span>Specialists</span></h2>
+        <p>A panel of highly experienced doctors dedicated to your well-being</p>
+      </div>
+      <div class="doctors-grid">
+        <div class="doctor-card reveal">
+          <div class="doctor-img"><i class="fa-solid fa-user-md"></i></div>
+          <div class="doctor-body">
+            <h3>Dr. Sophia Al-Rashid</h3>
+            <div class="doctor-specialty">Cardiologist &amp; Heart Surgeon</div>
+            <div class="doctor-exp"><i class="fa-solid fa-check-circle"></i> 18 years experience</div>
+            <a href="#appointment" class="btn-doctor">Book Consultation</a>
+          </div>
+        </div>
+        <div class="doctor-card reveal">
+          <div class="doctor-img"><i class="fa-solid fa-user-md"></i></div>
+          <div class="doctor-body">
+            <h3>Dr. James Whitmore</h3>
+            <div class="doctor-specialty">Neurologist &amp; Spine Specialist</div>
+            <div class="doctor-exp"><i class="fa-solid fa-check-circle"></i> 14 years experience</div>
+            <a href="#appointment" class="btn-doctor">Book Consultation</a>
+          </div>
+        </div>
+        <div class="doctor-card reveal">
+          <div class="doctor-img"><i class="fa-solid fa-user-md"></i></div>
+          <div class="doctor-body">
+            <h3>Dr. Meera Patel</h3>
+            <div class="doctor-specialty">Pediatrician &amp; Neonatologist</div>
+            <div class="doctor-exp"><i class="fa-solid fa-check-circle"></i> 12 years experience</div>
+            <a href="#appointment" class="btn-doctor">Book Consultation</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HEALTH CHECKS ===== -->
+  <section class="section bg-gray" id="healthchecks">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="tag purple">Preventive Care</div>
+        <h2>Health Check <span>Packages</span></h2>
+        <p>Comprehensive preventive screening packages for every life stage</p>
+      </div>
+      <div class="health-grid">
+        <div class="health-card reveal">
+          <div class="health-card-header">
+            <h3>Basic Health Check</h3>
+            <p>Essential screening for adults</p>
+            <div class="health-price"><sup>₹</sup>1,299</div>
+          </div>
+          <div class="health-card-body">
+            <ul>
+              <li><i class="fa-solid fa-check"></i> Complete Blood Count (CBC)</li>
+              <li><i class="fa-solid fa-check"></i> Blood Sugar (Fasting)</li>
+              <li><i class="fa-solid fa-check"></i> Lipid Profile</li>
+              <li><i class="fa-solid fa-check"></i> Urine Routine</li>
+              <li><i class="fa-solid fa-check"></i> ECG</li>
+            </ul>
+            <a href="#appointment" class="btn-pkg">Book Package</a>
+          </div>
+        </div>
+        <div class="health-card reveal">
+          <div class="health-card-header green">
+            <h3>Comprehensive Check</h3>
+            <p>Full body analysis for all ages</p>
+            <div class="health-price"><sup>₹</sup>3,499</div>
+          </div>
+          <div class="health-card-body">
+            <ul>
+              <li><i class="fa-solid fa-check"></i> All Basic Tests</li>
+              <li><i class="fa-solid fa-check"></i> Thyroid Profile (T3, T4, TSH)</li>
+              <li><i class="fa-solid fa-check"></i> Liver Function Test (LFT)</li>
+              <li><i class="fa-solid fa-check"></i> Kidney Function Test (KFT)</li>
+              <li><i class="fa-solid fa-check"></i> Chest X-Ray + 2D Echo</li>
+            </ul>
+            <a href="#appointment" class="btn-pkg" style="background: var(--green-dk);">Book Package</a>
+          </div>
+        </div>
+        <div class="health-card reveal">
+          <div class="health-card-header purple">
+            <h3>Executive Health Check</h3>
+            <p>Premium annual wellness package</p>
+            <div class="health-price"><sup>₹</sup>6,999</div>
+          </div>
+          <div class="health-card-body">
+            <ul>
+              <li><i class="fa-solid fa-check"></i> All Comprehensive Tests</li>
+              <li><i class="fa-solid fa-check"></i> Whole Body MRI Screening</li>
+              <li><i class="fa-solid fa-check"></i> Ophthalmology Checkup</li>
+              <li><i class="fa-solid fa-check"></i> Dental Checkup</li>
+              <li><i class="fa-solid fa-check"></i> Physician Consultation</li>
+            </ul>
+            <a href="#appointment" class="btn-pkg" style="background: var(--purple);">Book Package</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== AWARDS TIMELINE ===== -->
+  <section class="section awards-section">
+    <div class="container">
+      <div class="awards-header reveal">
+        <div>
+          <div class="tag purple">Our Milestones</div>
+          <h2>Awarded — <span>Consecutive Years</span></h2>
+        </div>
+        <p>Recognised by THE WEEK and other leading publications as the Best Multi-Speciality Hospital</p>
+      </div>
+      <div class="timeline-track reveal">
+        <div class="tl-item"><div class="tl-ring"><i class="fa-solid fa-award"></i></div><div class="tl-year">2019</div><div class="tl-label">NABH Accreditation</div></div>
+        <div class="tl-item"><div class="tl-ring"><i class="fa-solid fa-star"></i></div><div class="tl-year">2020</div><div class="tl-label">Excellence in Care</div></div>
+        <div class="tl-item"><div class="tl-ring"><i class="fa-solid fa-trophy"></i></div><div class="tl-year">2021</div><div class="tl-label">Best Infrastructure</div></div>
+        <div class="tl-item"><div class="tl-ring"><i class="fa-solid fa-medal"></i></div><div class="tl-year">2022</div><div class="tl-label">Patient Safety Award</div></div>
+        <div class="tl-item"><div class="tl-ring"><i class="fa-solid fa-star"></i></div><div class="tl-year">2023</div><div class="tl-label">No.1 Regional Hospital</div></div>
+        <div class="tl-item"><div class="tl-ring"><i class="fa-solid fa-crown"></i></div><div class="tl-year">2024</div><div class="tl-label">THE WEEK Best Hospital</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="section" id="testimonials">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="tag green">Patient Stories</div>
+        <h2>What Our <span>Patients Say</span></h2>
+        <p>Real stories from patients whose lives we have touched</p>
+      </div>
+      <div class="testimonial-grid">
+        <div class="t-card reveal">
+          <div class="t-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <p class="t-text">"The cardiac team at Aether saved my life. The doctors were brilliant, the staff incredibly caring, and the recovery facilities are world-class. I can't thank them enough."</p>
+          <div class="t-author"><div class="t-avatar"><i class="fa-solid fa-user"></i></div><div><div class="t-name">Rajesh Mehta</div><div class="t-dept">Cardiac Patient, Ahmedabad</div></div></div>
+        </div>
+        <div class="t-card reveal">
+          <div class="t-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <p class="t-text">"I was anxious about my knee replacement surgery, but Dr. Whitmore and the ortho team put me completely at ease. I was walking within 24 hours of the procedure!"</p>
+          <div class="t-author"><div class="t-avatar"><i class="fa-solid fa-user"></i></div><div><div class="t-name">Sunita Sharma</div><div class="t-dept">Orthopedic Patient, Surat</div></div></div>
+        </div>
+        <div class="t-card reveal">
+          <div class="t-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <p class="t-text">"The pediatric ward is exceptional. Dr. Patel is incredibly gentle and thorough. My child was at ease throughout the entire treatment. Highly recommended!"</p>
+          <div class="t-author"><div class="t-avatar"><i class="fa-solid fa-user"></i></div><div><div class="t-name">Priya Desai</div><div class="t-dept">Parent, Vadodara</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== APPOINTMENT FORM ===== -->
+  <section class="section appt-section" id="appointment">
+    <div class="container appt-split">
+      <div class="appt-info reveal">
+        <div class="tag">Get In Touch</div>
+        <h2>Book an Appointment</h2>
+        <p>Schedule a consultation with our expert specialists. We are available 24/7 for emergencies and routine care alike.</p>
+
+        <div class="contact-card">
+          <div class="contact-icon-wrap"><i class="fa-solid fa-phone-volume"></i></div>
+          <div><div class="contact-lbl">Helpline</div><div class="contact-val">98 98 98 78 78</div></div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon-wrap green"><i class="fa-solid fa-truck-medical"></i></div>
+          <div><div class="contact-lbl">Emergency</div><div class="contact-val">98 98 98 00 00</div></div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon-wrap" style="background: var(--purple-lt); color: var(--purple);"><i class="fa-solid fa-envelope"></i></div>
+          <div><div class="contact-lbl">Email</div><div class="contact-val">info@aetherhospitals.com</div></div>
+        </div>
+      </div>
+      <div class="form-card reveal">
+        <form onsubmit="event.preventDefault(); alert('Your appointment request has been submitted. Our team will contact you shortly!');">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="appt-name">Full Name</label>
+              <input type="text" id="appt-name" class="form-control" placeholder="Enter full name" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="appt-phone">Phone Number</label>
+              <input type="tel" id="appt-phone" class="form-control" placeholder="Mobile number" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="appt-email">Email Address</label>
+              <input type="email" id="appt-email" class="form-control" placeholder="Email address" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="appt-dob">Date of Birth</label>
+              <input type="date" id="appt-dob" class="form-control" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="appt-dept">Select Department</label>
+            <select id="appt-dept" class="form-control" required>
+              <option value="" disabled selected>Choose a department</option>
+              <option>Cardiology</option>
+              <option>Neurology</option>
+              <option>Orthopedics</option>
+              <option>Pediatrics</option>
+              <option>Pulmonology</option>
+              <option>Ophthalmology</option>
+              <option>Dental Sciences</option>
+              <option>General Medicine</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="appt-date">Preferred Date</label>
+              <input type="date" id="appt-date" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="appt-time">Preferred Time</label>
+              <select id="appt-time" class="form-control">
+                <option value="" disabled selected>Select time slot</option>
+                <option>09:00 AM – 10:00 AM</option>
+                <option>10:00 AM – 11:00 AM</option>
+                <option>11:00 AM – 12:00 PM</option>
+                <option>02:00 PM – 03:00 PM</option>
+                <option>03:00 PM – 04:00 PM</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="appt-note">Brief Medical History (Optional)</label>
+            <textarea id="appt-note" class="form-control" rows="3" placeholder="Describe your condition briefly…"></textarea>
+          </div>
+          <button type="submit" class="btn-submit"><i class="fa-solid fa-calendar-check"></i> Confirm Appointment</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="nav-logo" style="padding: 0; margin-bottom: 16px;">
+            <div class="logo-icon"><i class="fa-solid fa-hospital"></i></div>
+            <div class="logo-text footer-brand">
+              <strong>Aether Hospitals</strong>
+              <small>Excellence in Healthcare</small>
+            </div>
+          </div>
+          <p>Gujarat's first NABH-accredited private hospital with over 20 years of excellence in patient care. Our 6 hospitals across the state offer comprehensive, tailored healthcare, touching lakhs of lives annually.</p>
+          <div class="accred-badges" style="margin-top: 20px;">
+            <div class="accred-badge">NABH</div>
+            <div class="accred-badge">ISO 9001</div>
+            <div class="accred-badge">JCI</div>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Our Hospitals</a></li>
+            <li><a href="#doctors">Find a Doctor</a></li>
+            <li><a href="#appointment">Book Appointment</a></li>
+            <li><a href="#">International Patients</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Centres of Excellence</h5>
+          <ul>
+            <li><a href="#">Cardiac Sciences</a></li>
+            <li><a href="#">Neuro Sciences</a></li>
+            <li><a href="#">Orthopedics</a></li>
+            <li><a href="#">Oncology</a></li>
+            <li><a href="#">Pediatrics</a></li>
+            <li><a href="#">Diagnostics</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contact Us</h5>
+          <ul>
+            <li class="fi"><i class="fa-solid fa-phone"></i> 98 98 98 78 78</li>
+            <li class="fi"><i class="fa-solid fa-truck-medical"></i> 98 98 98 00 00 (Emergency)</li>
+            <li class="fi"><i class="fa-solid fa-envelope"></i> info@aetherhospitals.com</li>
+            <li class="fi"><i class="fa-solid fa-location-dot"></i> Aether Hospital Road, Ahmedabad, Gujarat 380 001</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Aether Hospitals Pvt. Ltd. All rights reserved.</span>
+        <span>Privacy Policy &nbsp;|&nbsp; Terms of Use &nbsp;|&nbsp; Disclaimer</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP -->
+  <a href="#" class="wa-float" title="Chat with us on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+    <div class="wa-tip">Aether Hospitals is online<br><small>Start Chat</small></div>
+  </a>
+
+  <!-- SCROLL TO TOP -->
+  <div id="scrolltop" onclick="window.scrollTo({top:0,behavior:'smooth'});" title="Back to top">
+    <i class="fa-solid fa-chevron-up"></i>
+  </div>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Navbar shadow on scroll
+    const nav = document.getElementById('navbar');
+    const scrollTop = document.getElementById('scrolltop');
+    window.addEventListener('scroll', () => {
+      nav.style.boxShadow = window.scrollY > 10 ? '0 4px 20px rgba(0,0,0,.07)' : '0 1px 3px rgba(0,0,0,.06)';
+      scrollTop.classList.toggle('show', window.scrollY > 400);
+    });
+
+    // Reveal on scroll
+    document.querySelectorAll('.reveal').forEach((el) => {
+      gsap.to(el, {
+        scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+        y: 0, opacity: 1, duration: 0.6, ease: 'power2.out'
+      });
+    });
+
+    // Stagger grids
+    ['.why-cards', '.specialty-grid', '.doctors-grid', '.health-grid', '.testimonial-grid'].forEach(sel => {
+      const els = document.querySelectorAll(sel + ' > *');
+      els.forEach((el, i) => {
+        gsap.to(el, {
+          scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+          y: 0, opacity: 1, duration: 0.55, delay: i * 0.07, ease: 'power2.out'
+        });
+      });
+    });
+  </script>
+
+  <!-- ===== THREE.JS SCENES ===== -->
+  <script>
+  (function() {
+
+    /* ====================================================
+       SCENE 1 — Hero Background: Floating Molecule Network
+       Light blue spheres connected by lines (like cells /
+       molecular biology). Subtle, professional.
+       ==================================================== */
+    const heroCanvas = document.getElementById('hero-canvas');
+    const heroSection = document.getElementById('hero');
+
+    const hR = new THREE.WebGLRenderer({ canvas: heroCanvas, alpha: true, antialias: true });
+    hR.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    hR.setClearColor(0x000000, 0);
+
+    const hScene = new THREE.Scene();
+    const hCamera = new THREE.PerspectiveCamera(60, heroCanvas.clientWidth / heroCanvas.clientHeight, 0.1, 100);
+    hCamera.position.z = 8;
+
+    // Molecule nodes
+    const nodeGeo = new THREE.SphereGeometry(0.12, 12, 12);
+    const nodeMat = new THREE.MeshStandardMaterial({ color: 0x2563EB, roughness: 0.3, metalness: 0.1 });
+    const nodes = [];
+    const nodeCount = 28;
+    const spread = 7;
+    for (let i = 0; i < nodeCount; i++) {
+      const mesh = new THREE.Mesh(nodeGeo, nodeMat);
+      mesh.position.set(
+        (Math.random() - 0.5) * spread,
+        (Math.random() - 0.5) * (spread * 0.6),
+        (Math.random() - 0.5) * 3
+      );
+      mesh.userData.vel = new THREE.Vector3(
+        (Math.random() - 0.5) * 0.002,
+        (Math.random() - 0.5) * 0.002,
+        (Math.random() - 0.5) * 0.001
+      );
+      hScene.add(mesh);
+      nodes.push(mesh);
+    }
+
+    // Ambient + directional light
+    hScene.add(new THREE.AmbientLight(0xffffff, 0.8));
+    const hDirLight = new THREE.DirectionalLight(0x2563EB, 1.2);
+    hDirLight.position.set(5, 5, 5);
+    hScene.add(hDirLight);
+
+    // Lines between close nodes
+    const lineMat = new THREE.LineBasicMaterial({ color: 0x93C5FD, transparent: true, opacity: 0.4 });
+    let lineGroup = new THREE.Group();
+    hScene.add(lineGroup);
+
+    function rebuildLines() {
+      lineGroup.clear();
+      const thresh = 2.8;
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const d = nodes[i].position.distanceTo(nodes[j].position);
+          if (d < thresh) {
+            const geo = new THREE.BufferGeometry().setFromPoints([nodes[i].position.clone(), nodes[j].position.clone()]);
+            lineGroup.add(new THREE.Line(geo, lineMat));
+          }
+        }
+      }
+    }
+
+    function resizeHero() {
+      const w = heroSection.offsetWidth;
+      const h = heroSection.offsetHeight;
+      heroCanvas.width = w;
+      heroCanvas.height = h;
+      hR.setSize(w, h, false);
+      hCamera.aspect = w / h;
+      hCamera.updateProjectionMatrix();
+    }
+    resizeHero();
+    window.addEventListener('resize', resizeHero);
+
+    let hFrame = 0;
+    function animateHero() {
+      requestAnimationFrame(animateHero);
+      hFrame++;
+
+      nodes.forEach(n => {
+        n.position.add(n.userData.vel);
+        // Bounce in box
+        ['x','y','z'].forEach(ax => {
+          const lim = ax === 'z' ? 1.5 : (ax === 'y' ? 2 : 3.5);
+          if (Math.abs(n.position[ax]) > lim) n.userData.vel[ax] *= -1;
+        });
+        n.rotation.y += 0.005;
+      });
+
+      if (hFrame % 3 === 0) rebuildLines(); // Rebuild lines every 3 frames
+
+      hScene.rotation.y = Math.sin(Date.now() * 0.0001) * 0.08;
+      hR.render(hScene, hCamera);
+    }
+    animateHero();
+
+
+    /* ====================================================
+       SCENE 2 — Hero Card: Rotating DNA Double Helix
+       Clean white/blue double helix. Medical, precise.
+       ==================================================== */
+    const dnaCanvas = document.getElementById('dna-canvas');
+    const dnaWrap   = dnaCanvas.parentElement;
+
+    const dR = new THREE.WebGLRenderer({ canvas: dnaCanvas, alpha: true, antialias: true });
+    dR.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    dR.setClearColor(0xC7D9F5, 1); // Match hero-card-image gradient base
+
+    const dScene = new THREE.Scene();
+    const dCamera = new THREE.PerspectiveCamera(50, 1, 0.1, 100);
+    dCamera.position.set(0, 0, 7);
+
+    dScene.add(new THREE.AmbientLight(0xffffff, 0.6));
+    const dDir = new THREE.DirectionalLight(0xffffff, 1.5);
+    dDir.position.set(3, 5, 5);
+    dScene.add(dDir);
+    const dDir2 = new THREE.DirectionalLight(0x93C5FD, 0.8);
+    dDir2.position.set(-3, -3, 2);
+    dScene.add(dDir2);
+
+    const helixGroup = new THREE.Group();
+    dScene.add(helixGroup);
+
+    const sphereGeo = new THREE.SphereGeometry(0.12, 16, 16);
+    const matA = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.2, metalness: 0.1 });
+    const matB = new THREE.MeshStandardMaterial({ color: 0x2563EB, roughness: 0.2, metalness: 0.2 });
+    const matRung = new THREE.MeshStandardMaterial({ color: 0x93C5FD, transparent: true, opacity: 0.7 });
+
+    const turns = 3;
+    const stepsPerTurn = 18;
+    const totalSteps = turns * stepsPerTurn;
+    const helixRadius = 1.0;
+    const helixHeight = 6.0;
+    const rungGeo = new THREE.CylinderGeometry(0.025, 0.025, 1, 8);
+
+    for (let i = 0; i < totalSteps; i++) {
+      const t = i / totalSteps;
+      const angle = t * turns * Math.PI * 2;
+      const y = (t - 0.5) * helixHeight;
+
+      // Strand A
+      const mA = new THREE.Mesh(sphereGeo, matA);
+      mA.position.set(Math.cos(angle) * helixRadius, y, Math.sin(angle) * helixRadius);
+      helixGroup.add(mA);
+
+      // Strand B (180 degrees offset)
+      const mB = new THREE.Mesh(sphereGeo, matB);
+      mB.position.set(Math.cos(angle + Math.PI) * helixRadius, y, Math.sin(angle + Math.PI) * helixRadius);
+      helixGroup.add(mB);
+
+      // Rung connecting A to B (every other step)
+      if (i % 2 === 0) {
+        const mid = mA.position.clone().lerp(mB.position, 0.5);
+        const rung = new THREE.Mesh(rungGeo, matRung);
+        rung.position.copy(mid);
+        rung.lookAt(mA.position);
+        rung.rotateX(Math.PI / 2);
+        const dist = mA.position.distanceTo(mB.position);
+        rung.scale.y = dist;
+        helixGroup.add(rung);
+      }
+    }
+
+    function resizeDNA() {
+      const w = dnaWrap.offsetWidth;
+      const h = dnaWrap.offsetHeight || 340;
+      dnaCanvas.width = w;
+      dnaCanvas.height = h;
+      dR.setSize(w, h, false);
+      dCamera.aspect = w / h;
+      dCamera.updateProjectionMatrix();
+    }
+    resizeDNA();
+    window.addEventListener('resize', resizeDNA);
+
+    function animateDNA() {
+      requestAnimationFrame(animateDNA);
+      helixGroup.rotation.y += 0.008;
+      helixGroup.rotation.x = Math.sin(Date.now() * 0.0004) * 0.15;
+      dR.render(dScene, dCamera);
+    }
+    animateDNA();
+
+  })();
+  </script>
+</body>
+</html>
